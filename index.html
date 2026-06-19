@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HudsaRay</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    
+    <!-- Ringbearer Font -->
+    <link href="https://fonts.cdnfonts.com/css/ringbearer" rel="stylesheet">
+    
+    <link rel="stylesheet" href="hudsaray.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #000000;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            
+        }
+
+        /* Textura sutil */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container-links img:hover {
+    filter: invert(1) sepia(1) saturate(8) hue-rotate(20deg) drop-shadow(0 0 15px gold);
+}
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 60px 20px 40px;
+            flex: 1; /* Faz o conteúdo ocupar o espaço disponível */
+        }
+        
+        .fotocircular {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 8px solid #b8860b;
+            box-shadow: 0 0 35px rgba(184, 134, 11, 0.7),
+                        inset 0 0 25px rgba(0,0,0,0.9);
+            object-fit: cover;
+        }
+        
+        .titulo {
+            font-family: 'Ringbearer', serif;
+            font-size: 58px;
+            font-weight: bold;
+            color: #e8c670;
+            margin-top: 25px;
+            text-shadow: 
+                0 0 12px rgba(232, 198, 112, 0.9),
+                4px 4px 10px rgba(0, 0, 0, 0.95);
+            letter-spacing: 4px;
+        }
+        /* Prepara o link para segurar o balãozinho na posição certa */
+.container-links a {
+    position: relative;
+}
+
+/* Criando o Tooltip Personalizado */
+.container-links a::after {
+    content: attr(data-title); /* Pega o texto do data-title do HTML */
+    position: absolute;
+    bottom: -40px;            /* Joga o balãozinho para baixo do ícone */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px); /* Centraliza e começa um pouco mais baixo */
+    background: rgba(0, 0, 0, 0.85); /* Fundo preto semi-transparente */
+    color: #e8c670;           /* Texto no mesmo dourado do seu título */
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #b8860b; /* Borda dourada fina */
+    white-space: nowrap;      /* Evita que o texto quebre linha */
+    box-shadow: 0 0 15px rgba(184, 134, 11, 0.4);
+    
+    /* Estado inicial: Invisível */
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease; /* Transição suave */
+}
+
+/* Efeito de Aparecer no Hover */
+.container-links a:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0); /* Sobe suavemente sumindo o delay */
+}
+
+/* Esconde o tooltip no celular para não atrapalhar o toque */
+@media (max-width: 768px) {
+    .container-links a::after {
+        display: none !important;
+    }
+}
+        
+        .container-links {
+            margin-top: 45px;
+        }
+        
+        .container-links a {
+            font-size: 78px;
+            margin: 0 25px;
+            color: #5865F2;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+        
+        .container-links a:hover {
+            color: #ffd700;
+            transform: scale(1.28) rotate(8deg);
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
+        }
+
+        /* ==================== RODAPÉ ==================== */
+        footer {
+            position: relative;
+            z-index: 2;
+            padding: 25px 20px;
+            border-top: 1px solid rgba(184, 134, 11, 0.3);
+            margin-top: auto;   /* Empurra o rodapé para o final */
+        }
+
+        .rodape-texto {
+            font-family: 'Ringbearer', serif;
+            font-size: 23px;
+            color: #c9a66b;
+            text-shadow: 0 0 8px rgba(201, 166, 107, 0.5);
+            letter-spacing: 2px;
+        }
+        @media (max-width: 768px) {
+        .titulo {
+        font-size: 42px;
+        margin-top: 18px;
+        letter-spacing: 3px;
+    }
+            .fotocircular {
+        width: 180px;
+        height: 180px;
+        border-width: 6px;
+        margin: 0 auto;
+    }
+
+    .titulo {
+        font-size: 42px;
+        margin-top: 18px;
+        letter-spacing: 2px;
+    }
+
+    .container-links {
+        margin-top: 35px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .container-links a {
+        font-size: 62px;
+        margin: 0;
+    }
+
+    /* Ajuste fino no padding geral para telas menores */
+    .content {
+        padding: 40px 20px 30px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <figure>
+            <img src="foto4k.png" alt="HudsaRay" class="fotocircular">
+            <figcaption class="titulo">
+                HudsaRay
+            </figcaption>
+        </figure>
+
+        <div class="container-links">
+            <a href="https://discord.com/users/1241414257480830996" target="_blank" data-title="Discord" 
+            style="width:70px; height:70px; filter: invert(1) sepia(1) saturate(5) hue-rotate(deg); transition: 0.7s;">
+            <i class="fa-brands fa-discord"></i>
+
+        <a href="https://steamcommunity.com/id/Hudsaray/" target="_blank" data-title="Steam">   
+        <img src="Steam_icon_logo.svg" 
+         alt="steam"
+         style=" height:70px; filter: invert(1) sepia(1) saturate(5) hue-rotate(deg); transition: 0.7s;">
+        </a>
+
+            <a href="https://account.xbox.com/pt-BR/profile?gamertag=hudsaray" target="_blank" data-title="XBOX">
+         <img src="Xbox_one_logo.svg" 
+         alt="Xbox" class="xbox-liquid"
+         style="width:70px; height:70px; filter: invert(1) sepia(1) saturate(5) hue-rotate(deg); transition: 0.7s;">
+        </a>
+
+        <a href="https://launcher.store.epicgames.com/u/15ec38a4dd564616934cf7ac0802aa47" target="_blank" data-title="Epic Games">
+        <img src="Epic_Games_logo.svg" 
+         alt="Epic Games"
+         style="width:70px; height:70px; filter: invert(1) sepia(1) saturate(5) hue-rotate(deg); transition: 0.7s;">
+        </a>
+
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <p class="rodape-texto">Gameplay em Desordem</p>
+    </footer>
+
+    <script src="javascript/doc.js"></script>
+</body>
+</html>
